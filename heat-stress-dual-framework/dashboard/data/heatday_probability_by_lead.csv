@@ -1,0 +1,15 @@
+model,lead,events,AUC,average_precision,Brier,Brier_skill
+Track 2 (Ridge MOS),1,20,0.949,0.543,0.022,0.24
+Track 1 (quantile),1,20,0.932,0.314,0.026,0.133
+Track 2 (Ridge MOS),2,20,0.934,0.44,0.027,0.099
+Track 1 (quantile),2,20,0.844,0.129,0.029,0.032
+Track 2 (Ridge MOS),3,20,0.893,0.362,0.028,0.067
+Track 1 (quantile),3,20,0.821,0.099,0.029,0.024
+Track 2 (Ridge MOS),4,20,0.87,0.328,0.029,0.024
+Track 1 (quantile),4,20,0.759,0.067,0.029,0.002
+Track 2 (Ridge MOS),5,20,0.815,0.243,0.029,0.017
+Track 1 (quantile),5,20,0.748,0.061,0.03,-0.003
+Track 2 (Ridge MOS),6,20,0.793,0.224,0.029,0.005
+Track 1 (quantile),6,20,0.713,0.053,0.03,-0.008
+Track 2 (Ridge MOS),7,20,0.727,0.208,0.03,-0.018
+Track 1 (quantile),7,20,0.704,0.054,0.03,-0.008

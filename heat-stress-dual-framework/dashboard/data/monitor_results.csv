@@ -1,0 +1,8 @@
+monitor,result,detail
+Model integrity,PASS,track2_mos_final.joblib
+Reference data integrity,PASS,fb0a661f779a
+Uncertainty calibration (held-out years),ALARM,tmax coverage 0.70-0.81
+Input freshness,PASS,issued 2026-12-08
+Input completeness,PASS,0.0 % hours missing
+Physical ranges,PASS,tmax 27.2-30.5 C
+Inside training experience,PASS,0 day(s) outside archived range for the month

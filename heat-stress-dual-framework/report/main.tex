@@ -1,0 +1,254 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\newunicodechar{°}{\textdegree}
+\newunicodechar{−}{\textminus}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{²}{\textsuperscript{2}}
+\renewcommand{\arraystretch}{1.1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\title{A Crosswalk-Driven, Dual-Framework (NIST AI RMF + EU AI Act) Governance Architecture for Heat-Stress Early Warning}
+
+\author{\IEEEauthorblockN{Bushra Khan (25K-8027)}
+\IEEEauthorblockA{National University of Computer and\\ Emerging Sciences (FAST-NUCES)\\ Karachi, Pakistan}
+\and
+\IEEEauthorblockN{Arooba Minhas (25K-8016)}
+\IEEEauthorblockA{National University of Computer and\\ Emerging Sciences (FAST-NUCES)\\ Karachi, Pakistan}}
+
+\maketitle
+
+\begin{abstract}
+Heat Waves have emerged as a significant risk to climate change, causing public health, critical infrastructure, and emergency management issues. Different organizations may require varying levels of operation during heatwaves, thus the necessity to predict heat stress and provide decision support. The major contribution of this work is not related to the model prediction itself but the governance architecture with the implementation of EU AI ACT. In the test years, the bias for the hot-day temperatures reduced from −2.86 °C (raw) to −1.27 °C (first attempt) and −0.23 °C (two-stage correction). The traceability matrix lists 21 NIST requirements (20 AI RMF rows and ID.IM-P), with evidence for all 21. The traceability matrix includes 11 EU AI Act requirements (Article 9, Articles 10, each in four parts, Article 11 and Annex IV, Articles 12, 13, 14, 15 and 72), and there is evidence of meeting all 11.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI governance, NIST AI RMF, NIST Privacy Framework, EU AI Act, heat-stress prediction, ERA5-Land, human oversight
+\end{IEEEkeywords}
+
+\section{Introduction}
+In the present era of climate change, heat stress is one of the growing risks that poses a threat to public health, infrastructures, and emergency services. In the event of heat stress, different organizations might be faced with different operational challenges at the same time. For example, hospitals might require preparation for higher levels of inflows of patients, response strategies for emergency services might need to be modified, changes in the load of utility services might need to be predicted, and educational and governmental organizations might need to think of ways of continuing their operations during a heat stress event. Hence, the problem is not only about the accurate estimation of heat-stress indices but also about using these estimates for providing organizations with appropriate guidance.
+
+At the same time, the systems being developed for this purpose are becoming more agentic. These systems can make plans, use external tools such as weather APIs, remember information from previous events, and produce natural-language outputs with limited human involvement. The EU AI Act, along with its risk-based approach to AI regulation, was mainly designed for traditional and relatively fixed AI systems. Recent studies argue that some of its existing processes for monitoring, enforcement, and self-regulation may not be well suited to autonomous AI agents that can use tools and take multiple actions. Research on controlling agentic AI also shows that technical methods for controlling agent behaviour, such as guardrails, reinforcement-learning-based control, agent-in-the-loop, and human-in-the-loop approaches, are rarely connected to a clear legal risk classification. At the same time, some governance frameworks for specific fields are starting to appear. One important example is a healthcare-agent framework that converts nine regulatory sources, including the EU AI Act, into 279 requirements that can be checked. It also shows a reduction in unauthorised agent actions by using a control layer between the agent and the tools it uses. This shows that it is technically possible to include regulations directly within an agentic AI system. However, its focus is limited to security and tool use in healthcare, and there is still no similar evidence-based governance architecture for climate-health areas such as heat-stress rehabilitation.
+
+Despite such advancements, there is a lack of integration among these areas. In heat-stress research, the emphasis is on predictions while climate-based agentic systems concentrate on reasoning and coordination. In agentic governance and security studies, the attention is on how to control the risks involved in using autonomous AI systems. The gap thus lies in formulating an integrated approach for heat-stress management.
+
+\section{Related Work}
+It has been observed recently that increased autonomy of AI agents entails certain risks that are not accounted for under the classical model-based approach to AI governance. \cite{r1} introduces Agentic AI Risk-Management Standards Profile, which extends the NIST AI Risk Management Framework (AI RMF) to account for such aspects as autonomy, tools accessibility, and interaction between agents. \cite{r2} additionally separates controlling what the agent can do from the issue of justifying its actions according to the available evidence, authority, and context. \cite{r3} presents five layers architecture, covering such topics as identity, sandboxing, policy enforcement, observability, and lifecycle governance; \cite{r4} gives a review of emerging standards landscape for agentic AI in NIST. \cite{r5} realizes the NIST AI RMF through technical means in a Kubernetes-based governance platform.
+
+\cite{r6} give the most relevant legal perspective on this: a systematic review of how the EU AI Act’s substantive requirements and enforcement institutions deal (or fail to deal) with AI agents, showing how difficult it is for the Act, developed before agentic systems were possible, to manage governance of autonomous action, misuse risk, and inequality. The Healthcare AI Agents Regulatory Framework \cite{r7} offers the most directly related existing precedent to this proposal in that it incorporates nine regulatory frameworks, which include the EU AI Act, FDA, and ISO/IEC 42001, into 279 specific verification criteria and empirically proves the enforceability by red teaming tests, bringing the percentage of unauthorized use of the tools from 56-60\% (baseline) to 0\% under guardrailed settings. Nonetheless, HAARF focuses on the regulation of clinical decision-agents and tool-use security; not heat/stress predictions and tiered-risk propagation among four categories of EU AI Act nor LLM reporting.
+
+Generally, \cite{r10} introduces a multi-agent framework for climate resilient smart cities, involving a scenario for urban heat risks, with sensing, forecasting, risk assessment, coordination, and human supervision. Nevertheless, the study recognizes verification, fairness, interoperability and trusted deployment as existing challenges.
+
+\section{Data and Methodology}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_pipeline.png}
+\caption{Implemented pipeline with NIST AI RMF and EU AI Act checkpoints at each stage.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Data and Resources}
+ERA5-Land. Data were downloaded for hourly resolution from 1 January 2000 through 31 December 2025 (227,928 hours) for the grid cell 24.90 N, 67.00 E, elevation 8 m. Eight variables were requested, however only temperature\_2m, relative\_humidity\_2m, and dew\_point\_2m were returned non-null. The five null variables were removed and the gap documented in the lineage. Download data have been fixed as version 1 (v1) and hashed using SHA-256. Station-corrected dataset has been fixed as version 2 (v2) and similarly hashed.
+
+Station data. Reference is made to the NOAA station at Jinnah International Airport (41780099999, OPKC) located at 24.907 N, 67.161 E, 16 km away from the grid point. Daily data (GSOD) provides a total of 8,918 days for daily maxima, while the hourly data provides 167,983 records. Data from year 2013 is not available and from year 2019 onwards, data is recorded by this station after every three hours. This station is used to calibrate the cold bias of ERA5-Land on hot days, and calibrated series is provided as version 2.
+
+ECMWF forecasts. The Track 2 forecast relies on predictions from the European Centre for Medium-Range Weather Forecasts (ECMWF) with the use of their IFS model at 25 km resolution. The data was collected from Open-Meteo’s Past Model Runs API, which stores historic forecasts. For every date, it provides predictions made by the model 1, 2, . . . , 7 days earlier than this date. The database is available from 1 March 2024. Predictions, generated by the model on 657 days from March 2024 till December 2025 were compared with the actual temperatures. For the current forecast, the last prediction is used.
+
+Labels and modelling table. Heat warnings according to the Karachi heat level plans issued by PMD will include alert (yellow) days when a maximum of at least 40 °C is forecast, warning (orange) days when a maximum of at least 42 °C is forecast, and emergency (red) days when the maximum of at least 42 °C and minimum above 30 °C is forecast for two or more consecutive days. The modelling table created using v2 contains 6,913 training samples (2000–2018), 1,082 validation samples (2019–2021), and 1,447 testing samples (2022-2025). There are 2\% of alert days in all periods: 112 alert, 33 warning, and 2 emergency days in training, 23, 6, and 2 in validation, and 24, 2, and 0 in test.
+
+\subsection{Data Governance and Bias Correction}
+As requested by the proposal, a check on corruption prior to modeling was included. It comprises twelve automated checks on the frozen dataset, testing for completeness, duplicate timestamp, physical boundaries, physical coherence (dew point lower than temperature and humidity physically consistent with both), presence of the grid point and correctness of the fingerprint for v1. Two checks are used to check the checking itself, by making a silent modification of 0.5 °C and seeing if the fingerprint changes and by breaking the data in six different ways with fault injection, requiring detection of at least 95\% of the damage. Drift check compares 2019 to 2025 against 2000 to 2018 using the population stability index (PSI, raising an alarm if PSI > 0.25). Privacy check ensures there is no personal data present (ID.IM-P) and lineage check proves presence of the source, licence and gaps documentation. Finally, the last check sends any temperature change higher than 8 °C per hour in v2 to a human reviewer.
+
+There are two more points that were not mentioned in the proposal. One is the comparison to the airport station, which revealed that ERA5-Land is approximately 2.9 °C colder than it should be on hot days. Hence, a training forecast based on these data will miss too many heatwave alert days, and thus a bias correction based on the station’s data was applied. The first attempt at hourly quantile mapping (one-stage) was done but proved to be inappropriate (see Section~\ref{sec:resbias}). The chosen correction procedure has two stages. At stage one, an hourly quantile mapping is performed separately by months and blocks of the day (night, morning, afternoon, evening). At stage two, a daily maximum temperature obtained at the first stage is mapped to the daily maximum temperature of the station and the warming effect is smoothed out during warm hours of that day. Both stages are fitted on 2000 to 2018 and tested on 2019 to 2025, and the result is frozen as v2.
+
+\subsection{Feature Engineering, Preprocessing and Modelling}
+The proposal called for heat-stress features based on raw variables by means of direct estimation. The heat index is calculated as a function of temperature and humidity based on the NWS regression, and its maximum value per day is directly estimated as one of the targets along with maximum and minimum daily temperature. The features’ table includes 76 features that are calculated based on the issue day and prior days, and 42 targets (three variables at lead days 1 to 14), which are estimated as anomalies to the 2000 to 2018 daily normal. The training and validation splits are chronological; the last 14 days from both training and validation sets are omitted (embargo period) because targets include 14 days lead time. There are five leakage checks that make sure there is no leakage between features and targets, targets do not contain future information, targets remain within their period, and the normal is taken from the training years only.
+
+The proposal had the models Random Forest and XGBoost, selected via hold-out validation. Track 1 trained all three methods, including Ridge regression, XGBoost with the weight five times higher for the hot days, and XGBoost quantile regression at 10\%, 50\% and 90\%, relative to climatology, persistence and damped persistence. Hyper-parameters were tuned using the rolling origin cross-validation in 2000-2018 (the folds finishing in 2010, 2012, 2014, and 2016). The selection criteria was determined in advance, prior to getting the validation results: the best result would be the lowest mean validation MAE in the lead days 1 to 7. The Ridge won in all three variables, so the Ridge was the Track 1 model. The selection criterion was used instead of model names from the proposal since the selection after getting the scores would invalidate the validation. The testing years were open only after the selection; every access to the test is recorded.
+
+Two further deviations followed from the results. First of all, track 1 caught 1 out of 26 alert days on the test years one day in advance. Therefore, a forecast based on the past weather in Karachi cannot predict heatwaves. Track 2, the model output statistics (MOS) correction of the ECMWF forecast, was added for this purpose. It uses ECMWF’s forecast of maximum temperature, minimum temperature, and heat index, afternoon wind speed and direction (sea-breeze signal), cloud cover, ECMWF’s lead 0 analysis of the issue day, normal and season. Having just about two years of archived forecasts, the model (Ridge) is fixed in advance, testing is leave-one-year-out, and the headline year 2025 is forecast using data from previous years only. A 10\% to 90\% prediction interval is derived based on out-of-sample errors, and XGBoost MOS was used only for comparison. Applying the v2 maps on the ECMWF forecast was attempted first, but it heated the forecast by about +1.9 °C at lead 1 due to overfitting to the errors of ERA5-Land. The second deviation is the inclusion of the LSTM experiment in order to check the benefit of deep learning; it has been explained in detail in Section~\ref{sec:lstm}.
+
+\subsection{System-Level Classification under the EU AI Act}
+Tiers of the Act categorize an AI system based on its purpose once; not every single output generated by the system. A temperature forecast cannot be "prohibited" today and "minimal risk" tomorrow. None of the prohibited practices outlined in Article 5 have anything to do with temperature forecasting. Only two points in Annex III are relevant. Point 2 refers to safety components of critical infrastructures like water and electricity supply, as defined by Recital 55 as components that directly contribute to the protection of the physical integrity of the infrastructure itself. But since the forecast is merely advisory to K-Electric and the water board and does not control anything in their networks, this relevance is questionable at best. Point 5(d) pertains to evaluation of emergency calls, dispatching or prioritization of first-response services, and patient triage. It does not belong anywhere near these practices to notify an ambulance service that tomorrow’s temperature is going to be 42 °C.
+
+\begin{table}[t]
+\caption{System-level classification of the heat-warning system under the EU AI Act}
+\label{tab:eu}
+\centering\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.45cm}LL@{}}
+\toprule
+Provision & Question & Assessment for this system\\
+\midrule
+Art. 2 (scope) & Placed on the EU market or output used in the Union? & No; voluntary application only\\
+Art. 5 & Does any prohibited practice apply? & No; no persons are profiled, scored or identified\\
+Annex III point 2 & Safety component of water or electricity infrastructure? & Arguable at best; advisory only\\
+Design decision & How is the system treated? & As if high-risk: Arts. 9–15 and 72 applied\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Per-Output Severity Rule}
+Severity levels are assigned to days of the outlook based on two criteria: the heat level predicted according to the Karachi model and whether the outlook for that day is valid. Severity will determine what actions the system can take concerning that particular day as well as the intensity of human review. The procedure is codified in version 1.1 of the alert and oversight policy, and the notebook will assign a severity to every day of an outlook. See Table~\ref{tab:sev} for the procedure. The Track 2 high (90\%) value is used as the cutoff point, because the error of missing a heat day is considered more harmful than predicting one incorrectly and all proposals are reviewed manually anyway. Central estimates are used to distinguish warnings from emergencies, so no proposal is based on the extreme right-tail alone. Days 8–14 can never produce a proposal, because there is no historical forecast to validate against. The policy anchors GOVERN 3.2 (roles for human-AI configurations and oversight), MANAGE 2.4 (mechanisms to supersede or deactivate) and MEASURE 2.6 (failing safely).
+
+\begin{table}[t]
+\caption{Per-day severity rule in the alert and oversight policy v1.1}
+\label{tab:sev}
+\centering\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.25cm}LL@{}}
+\toprule
+Level & Condition & Review requirement\\
+\midrule
+S0 routine & Lead 1 to 7, high estimate below 40 °C & No proposal\\
+S1 alert & High estimate at least 40 °C, middle below 42 °C & One approver\\
+S2 warning & Middle estimate at least 42 °C & Approver views range and drivers; second authorised officer informed\\
+S3 emergency & Middle estimate meets the emergency rule & Two-person review\\
+W watch & Lead 8 to 14 & Never a proposal\\
+Monitor flag & Any monitor raises a flag & Shown to approver; S2 and above held until reviewed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Human Oversight and Logging}
+The alert and oversight policy uses Article 14 in that the system generates proposals, a named individual reviews them, edits or rejects them based on the reason recorded in the logs, and nothing is released to the public. The reviewer gets the forecast, its 10-90\% range, validation status, severity and drivers, taking care of the over-reliance risk in Article 14(4)(b). The stop rules handle Articles 14(4)(d) and (e) by not generating any proposals when the feed is more than 24 hours old, and stopping the process and reverting to the registered model when the fingerprint check fails.
+
+\subsection{Instrumentation for Governance}
+The proposal called for two different checklists, along with machine-readable evidence. The AI RMF checklist comes in the form of a traceability matrix. Each row contains the name of a sub-category, a requirement expressed in clear language, and the evidence file; the notebook then checks whether the evidence file is present. The evidence consists of the hash-chained audit log (each entry contains the hash of the previous entry, and deleting/altering an entry breaks the chain), artifact registry, the monitoring plan containing 10 monitors, the model risk register (M01 to M14), and model cards for both tracks. It is similar in spirit to earlier work that translates the AI RMF functions into software controls; however, it applies to the stages of a single prediction pipeline, not an infrastructure platform. At the same time, it provides a concrete realization of the auditability suggested in earlier agentic climate work.
+
+
+\section{Results}
+
+\subsection{Data Governance Checks}
+Eleven of the twelve checks passed and one was reviewed and accepted.
+
+\begin{table*}[t]
+\caption{Data governance checks and the NIST AI RMF subcategories and EU AI Act provisions they support}
+\label{tab:checks}
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}p{1.6cm}Lp{3.3cm}p{2.4cm}@{}}
+\toprule
+Check & Result & Detail & NIST AI RMF & EU AI Act\\
+\midrule
+Completeness of hours & PASS & 100.00\% & MEASURE 2.5 & Art. 10(3)\\
+No duplicate timestamps & PASS & 0 & MEASURE 2.1 & Art. 10(3)\\
+No out-of-range values & PASS & 0 & MEASURE 2.5 & Art. 10(3)\\
+Physical consistency & PASS & Dew point above temperature: 0 & MEASURE 2.5 & Art. 10(3)\\
+Grid point recorded & PASS & 24.90 N, 67.00 E, 8 m & MAP 4.1 & Art. 10(2)(b)\\
+Fingerprint matches frozen v1 & PASS & SHA-256 recorded & MEASURE 2.7 & Art. 15(5)\\
+Silent 0.5 °C edit detected & PASS & SHA-256 changed & MEASURE 2.7 & Art. 15(5)\\
+Fault injection, 6 damage types & PASS & 100\% caught & MEASURE 2.13 & Art. 15(4)\\
+Drift 2019–25 vs 2000–18 & PASS & PSI 0.029; +0.08 °C/decade & MEASURE 3.1 & Art. 10(2)(f)\\
+No personal data & PASS & Climate data only & NIST Privacy Framework ID.IM-P & Art. 10(5)\\
+Lineage, licence, gaps documented & PASS & Lineage file & GOVERN 1.6, MAP 4.1 & Art. 10(2)(a)(b)(h)\\
+Jump over 8 °C/h reviewed & ACCEPTED & 5 Mar 2001, dry-wind arrival & MEASURE 2.5 & Art. 10(2)(g)\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Bias Correction}\label{sec:resbias}
+In the test years, the bias for the hot-day temperatures reduced from −2.86 °C (raw) to −1.27 °C (first attempt) and −0.23 °C (two-stage correction). The bias of the maximum all-day temperature bias improved from −2.05 °C to +0.14 °C and the afternoon heat index improved from −2.38 °C to −0.65 °C. While the bias for the heat index was lower (−0.09 °C) in the first attempt, it failed on the hot-day maximum, which is the quantity used for alerting, thus rejecting the first attempt. This correction makes quite a lot of difference to the labels; from 2000 to 2025, days with at least 42 °C of maxima increased from 3 to 45, while emergency days increased from 0 to 4. In June 2015, while the maximum of the station was 44.0 °C on the 20th, the raw ERA5-Land values were 39.4 °C, while corrected was 41.5 °C. Quantile mapping corrects the distribution, not each single day.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_bias_correction.png}
+\caption{ERA5-Land daily maximum against station daily maximum, test years 2019 to 2025: raw, first (one-stage) attempt and two-stage correction. The hottest 10\% of days are in red.}
+\label{fig:bias}
+\end{figure}
+
+\subsection{Track 1}
+For the test period 2022 to 2025, the daily maximum MAE of Track 1 Ridge was 0.98 °C at lead 1, 1.42 °C at lead 3, 1.56 °C at lead 7 and 1.60 °C at lead 14, compared with 1.63 °C for climatology. Once past the initial few days, the model based on history alone is not significantly more accurate than that of normal for the date. During heat days, it performed much worse. The Ridge was able to capture only 1 of 26 alert days with 4 false alarms, while the higher (90\%) estimate captured 8 of 26 with 39 false alarms. Re-analysis of June 2015 with the model trained without 2015 missed the peak.
+
+\subsection{Track 2 and Heat-Alert Days}
+The forecasted temperature from ECMWF was also colder than observed during hot weather. The daily maximum bias for hot weather from the ECMWF forecast for the first 0 to 7 leads was −1.22, −0.60, −0.68, −0.97, −0.88, −1.11, −3.04, and −3.77 °C. Fig.~\ref{fig:mae} depicts the daily maximum MAE at each lead in 2025 for all approaches, and the alert days caught one day ahead over 2024 to 2025. In lead 1 the maximum daily MAE was 0.89 °C for Track 2, 0.93 °C for Track 1, 1.04 °C for raw ECMWF, 0.93 °C for persistence and 1.52 °C for climatology. In leads 1 to 7 the mean MAE was 1.18 °C for Track 2 and 1.33 °C for Track 1. The lead-1 RMSE and R\textsuperscript{2} for Track 2 are 1.14 °C and 0.89 while the same for Track 1 are 1.25 °C and 0.87; finally, for raw ECMWF 1.35 °C and 0.85. XGBoost MOS had a smaller lead-1 MAE, 0.80 °C, but did not make it into the selection as Ridge was selected in advance. The average gain of Track 2 in lead 1 is minimal (0.04 °C). The real impact is shown when the temperature is high, then the MAE in lead 1 is 1.89 °C for Track 2 and 2.77 °C for Track 1. Table~\ref{tab:alert} provides the alerts one day ahead.
+
+\begin{table}[t]
+\caption{Heat-alert days (at least 40 °C) one day ahead, 2024 to 2025, 20 real alert days}
+\label{tab:alert}
+\centering\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Lccc@{}}
+\toprule
+Method & Caught & Missed & False alarms\\
+\midrule
+Track 2 high (q90) estimate & 15 & 5 & 27\\
+Track 2 Ridge & 9 & 11 & 7\\
+Raw ECMWF & 10 & 10 & 6\\
+Track 1 Ridge & 1 & 19 & 2\\
+Persistence & 8 & 12 & 12\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Track 2 high estimate had a score of 0.357 in precision, 0.75 in recall, 0.484 in F1, 0.643 in false alarm ratio, 0.319 in CSI, 0.462 in HSS, 0.708 in TSS, and 0.497 in MCC. The Track 2 Ridge (middle) estimate had an HSS score of 0.486 and an MCC of 0.489. The high estimate, however, at a lead of 3 was able to get 13 alert days with 37 false alarms.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_mae_alerts.png}
+\caption{Left: daily-maximum MAE by lead day 1 to 7 in 2025 for all methods. Right: heat-alert days caught (green) and false alarms (red) one day ahead, 2024 to 2025, 20 real alert days.}
+\label{fig:mae}
+\end{figure}
+
+\subsection{Probabilities, Calibration and the Missed Peak}
+The AUC of Track 2 was 0.949 at lead 1, 0.893 at lead 3, and 0.727 at lead 7, compared with 0.932, 0.821, and 0.704 of Track 1, respectively. The Brier skill score was 0.240 at lead 1 for Track 2 and 0.133 for Track 1, while it dropped close to zero from leads 6 to 7 for both Tracks, so the probabilities have significance only up to several days ahead. The Track 2 daily maximum had coverage levels of 0.70 to 0.81 relative to the objective of 0.80, being lowest at the shortest leads, and the calibration monitor gave an ALARM. It is risk M05 and partially under control. The hottest archived day, 21 July 2024 at 43.1 °C, was under-forecast by every method. It is risk M14 and the only risk still open. A system that misses the worst day in its own test data should not act without a human, and the policy reflects that.
+
+\subsection{Deep-Learning Comparison (LSTM)}\label{sec:lstm}
+For average error the four learned models are neck-and-neck, within 0.01 to 0.02 °C. The heat-day outcome is what matters. The LSTM detected no heat alert day, both on test years (26 cases) and on validation years (31 cases), whereas Ridge detected 6, XGBoost 5, Random Forest 2, and persistence 16.
+
+\begin{table}[t]
+\caption{LSTM against Track 1 models, test 2022 to 2025, mean MAE (°C) over leads 1 to 7, common days}
+\label{tab:lstm}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}\scriptsize
+\begin{tabularx}{\columnwidth}{@{}p{1.55cm}>{\centering\arraybackslash}p{0.8cm}>{\centering\arraybackslash}p{0.8cm}>{\centering\arraybackslash}p{0.95cm}>{\centering\arraybackslash}p{0.75cm}>{\centering\arraybackslash}X@{}}
+\toprule
+Model & tmax MAE & tmin MAE & Heat-index MAE & tmax R\textsuperscript{2} & Alert days caught at lead 1 (false alarms)\\
+\midrule
+LSTM & 1.384 & 1.111 & 1.560 & 0.742 & 0 of 26 (0)\\
+Ridge & 1.378 & 1.092 & 1.549 & 0.743 & 1 of 26 (4)\\
+Random Forest & 1.391 & 1.099 & 1.569 & 0.741 & 2 of 26 (1)\\
+XGBoost & 1.377 & 1.108 & 1.544 & 0.747 & 2 of 26 (3)\\
+Damped persistence & 1.380 & 1.223 & 1.594 & 0.738 & 0 of 26 (2)\\
+Climatology & 1.591 & 1.465 & 2.013 & 0.662 & 0 of 26 (0)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Therefore, deep learning did not help in this case either. The predictions of the LSTM are smoother and remain within the normal bounds, which incurs a small cost on average error but eliminates the occasional days of very high temperatures needed for alerts.
+
+\subsection{Governance Artifacts under Both Frameworks}
+Six monitors were applied to the 14-day outlook: input freshness, input completeness, physical ranges, inside training experience, model integrity, and reference data integrity. They all passed. The calibration check on held-out years triggered the ALARM as described above. The risk register lists 14 risks for the model: 6 risks under control, 5 partially controlled, 2 risks accepted and documented (M04, short archive; M11, single city point), and 1 risk open (M14). The artifact registry lists 22 artifacts with fingerprints and lineage. The traceability matrix lists 21 NIST requirements (20 AI RMF rows and ID.IM-P), with evidence for all 21. The hash chain audit log contained 67 entries at the end of the run with the chain being intact. The traceability matrix includes 11 EU AI Act requirements (Article 9, Articles 10, each in four parts, Article 11 and Annex IV, Articles 12, 13, 14, 15 and 72), and there is evidence of meeting all 11. There were 67 audit log entries with their hash chain intact. Present evidence doesn’t mean that the requirement has been fulfilled: only real people approving the proposal will give us the answer.
+
+\section{Lessons Learned and Limitations}
+The fourth lesson is associated with the governance mapping. The terminology and early project documentation did not agree well with NIST: MEASURE 2.6 was applied to uncertainty, while Protect-P was named a category. Analyzing the exact wording of each subcategory and then assigning the wording to stages is a part of the job, not its addition. It was found out that "21 of 21 with evidence" determines if there is any evidence at all, not if the control works. MEASURE 2.13 requests testing of the measurement process, and fault-injection test remains the only way to do this.
+
+Honesty of the governance layer is what the final lesson is about. Though the per-output "AI Act tier" and the "Articles 8-9 GPAI" description seemed strict, they actually were not consistent with the Act’s content. It has been argued that the Act was not built with agentic systems in mind; proving it by going through Articles 5 and 6 and Annex III in relation to a particular system was rather simple. Stating that the system "is high-risk" was simpler than stating that the system is not but is considered such.
+
+The following issues still exist: the calibration warning, and the missing warmest day of archive from all methods. Track 2 depends on less than two years of forecast archives (M04, accepted). The one city record fails to reveal hotter areas (M11). The emergency category is based on four days out of 26 years of corrected data, while there is no such case during testing years.
+
+\section{Conclusion}
+The forecasting pipeline for Karachi was built once and governed under two regimes at the same time. Each data check, model risk and evidence file carries both its NIST AI RMF and its EU AI Act reference, and Table~\ref{tab:checks} shows the data checks side by side. Both traceability matrices have evidence for every requirement they list, but present evidence is not proof that a control works; that still needs real approvers and a full heat season.
+
+\begin{thebibliography}{10}
+\bibitem{r1} N. Madkour, J. Newman, D. Raman, K. Jackson, E. R. Murphy, and C. Yuan, ``Agentic AI Risk-Management Standards Profile,'' UC Berkeley Center for Long-Term Cybersecurity, Version 1.0, Feb. 2026. [Online]. Available: SSRN 6276998.
+\bibitem{r2} T. Portillo Salazar, ``Governed Agency Is Not Governed Judgment: Operationalizing NIST at the Agentic AI Execution Boundary,'' SSRN Working Paper 7191918, Jul. 2026.
+\bibitem{r3} D. Pandey and S. Manchanda, ``Securing Autonomous AI Agents: A Reference Architecture for Data Protection in the Agentic AI Era,'' SSRN Working Paper 6691718, 2026.
+\bibitem{r4} Cloud Security Alliance AI Safety Initiative, ``Agentic AI Governance: NIST Standards for Autonomous Systems---A Practitioner's Guide to Emerging Federal Frameworks for AI Agent Risk Management,'' Cloud Security Alliance, Mar. 2026.
+\bibitem{r5} K. Huang \emph{et al.}, ``AAGATE: A NIST AI RMF-Aligned Governance Platform for Agentic AI,'' 2025.
+\bibitem{r6} K. Gardhouse, A. Oueslati, and N. Kolt, ``Regulating AI Agents,'' arXiv:2603.23471, 2026.
+\bibitem{r7} ``HAARF: Healthcare AI Agents Regulatory Framework---A Comprehensive Security Verification Standard for Autonomous AI Systems in Clinical Environments,'' medRxiv, 2026.
+\bibitem{r10} V. Malamas, P. Giannopoulos, and D. Koutras, ``Agentic Climate Intelligence: A Multi-Agent Architecture for Human-Centered Climate-Resilient Smart Cities,'' IEEE Xplore, 2026.
+\end{thebibliography}
+
+\end{document}

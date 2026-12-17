@@ -1,0 +1,11 @@
+monitor,what is checked,alarm threshold,action,how often
+Input freshness,forecast issued today,older than 24 h,no automatic proposals; notify operator,every run
+Input completeness,hours missing in the 15-day feed,> 5 %,use available days only; flag outlook,every run
+Physical ranges,live tmax/tmin/heat index plausible,outside 0-55 C (temp),block outlook; investigate,every run
+Inside training experience,live ECMWF tmax within the archived range for that month,outside by > 2 C,flag 'unusual input' to approver,every run
+Model integrity,model fingerprint = registered fingerprint,mismatch,stop; restore registered model,every run
+Reference data integrity,v2 fingerprint = frozen record,mismatch,stop; investigate,every run
+Forecast vs reality,"MAE and alert days caught, using ERA5 when it arrives (~5 days)",MAE > 1.5 C (lead 1) over 30 days,review; retrain,weekly
+Uncertainty calibration,share of truth inside 10-90 % range,outside 0.70-0.90,re-estimate range,monthly
+Seasonal review,heat days caught / false alarms after May-June,any missed warning day,policy and model review,yearly
+Retraining,add the new year of archived forecasts,-,"retrain, re-test, new model card, new fingerprint",yearly

@@ -1,0 +1,13 @@
+check,result,detail,NIST,EU_AI_Act
+completeness >= 99.9 % of hours,PASS,100.00 %,MEASURE 2.5,Art. 10(3)
+no duplicate timestamps,PASS,0,MEASURE 2.1,Art. 10(3)
+no out-of-range values,PASS,0,MEASURE 2.5,Art. 10(3)
+"physics: dewpoint <= temperature, humidity consistent",PASS,"dewpoint>temp 0, RH p95 error 0.61 %",MEASURE 2.5,Art. 10(3)
+grid point recorded,PASS,"{'latitude': 24.900002, 'longitude': 67.0, 'elevation': 8.0}",MAP 4.1,Art. 10(2)(b)
+fingerprint matches frozen v1,PASS,5986121cfd4751e4...,MEASURE 2.7,Art. 15(5)
+silent 0.5 C edit detected by fingerprint,PASS,SHA-256 changed,MEASURE 2.7,Art. 15(5)
+fault injection: >= 95 % of broken-data types caught,PASS,100% (none missed),MEASURE 2.13,Art. 15(4)
+drift 2019-25 vs 2000-18: PSI < 0.25,PASS,PSI 0.029; warming trend +0.08 C/decade,MEASURE 3.1,Art. 10(2)(f)
+no personal data in the dataset,PASS,climate data only,Privacy Framework ID.IM-P,Art. 10(5)
+"lineage, licence and data gaps documented",PASS,governance/data_lineage.json,GOVERN 1.6 / MAP 4.1,Art. 10(2)(a)(b)(h)
+one >8 C/h jump in v2 reviewed,ACCEPTED,5 Mar 2001 09:00: real dry-wind arrival amplified by correction; documented limitation,MEASURE 2.5,Art. 10(2)(g)

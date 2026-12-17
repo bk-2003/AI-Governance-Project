@@ -1,0 +1,29 @@
+evidence_file,NIST_requirements,EU_AI_Act_requirements,used_by
+governance/alert_policy.json,MEASURE 2.6; MANAGE 2.4,Art. 13; Art. 14,both
+governance/artifact_registry.csv,GOVERN 1.6; MEASURE 2.7,Art. 15,both
+governance/audit_log.jsonl,MEASURE 2.7; MEASURE 2.8,Art. 12,both
+governance/data_governance_checks.csv,MEASURE 2.5; MEASURE 2.13; ID.IM-P,Art. 10(3),both
+governance/data_lineage.json,MAP 2.2,Art. 10(2)(a)(b),both
+governance/explanations_track2.json,MEASURE 2.9,,NIST only
+governance/model_card_track2_mos.md,MAP 1.1; MAP 2.2; MEASURE 2.9,Art. 11 + Annex IV; Art. 13,both
+governance/model_risk_register.csv,MANAGE 1.2-1.4,Art. 9,both
+governance/model_selection.json,MANAGE 1.1,,NIST only
+governance/monitoring_plan.csv,MEASURE 3.1; MANAGE 4.1,Art. 72,both
+karachi_era5land_v1_metadata.json,GOVERN 1.1; MAP 4.1,Art. 10(2)(a)(b),both
+preprocessing_report_v1.json,MEASURE 2.1; MEASURE 2.5,Art. 10(2)(c),both
+qm_maps_v2.json,,Art. 10(2)(f)(g),EU only
+raw_ecmwf_previous_runs/manifest.json,GOVERN 1.1; MAP 4.1,,NIST only
+results/coverage_track2.csv,MEASURE 2.6,Art. 15,both
+results/eval_binary_metrics.csv,MEASURE 2.3,Art. 15,both
+results/eval_confusion_matrices.json,MEASURE 2.3,,NIST only
+results/eval_probabilistic_metrics.csv,MEASURE 2.6 (probabilistic),,NIST only
+results/eval_regression_metrics.csv,MEASURE 2.3,,NIST only
+results/eval_summary.csv,,Art. 15,EU only
+results/eval_trigger_sweep_track2_lead1.csv,MEASURE 2.6 (probabilistic),,NIST only
+results/modelling_report_track1_v1.json,,Art. 11 + Annex IV,EU only
+results/modelling_report_track2_v1.json,,Art. 11 + Annex IV,EU only
+results/pmd_scores_track2_pooled.csv,MEASURE 2.3,,NIST only
+results/scores_test_track1.csv,MEASURE 2.3,,NIST only
+results/scores_track2_forward.csv,MEASURE 2.3,Art. 15,both
+results/test_access_log.jsonl,MEASURE 2.1,,NIST only
+station_bias_report.json,MEASURE 2.11,Art. 10(2)(f)(g),both

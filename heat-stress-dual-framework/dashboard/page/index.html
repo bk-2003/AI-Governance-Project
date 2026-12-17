@@ -1,0 +1,421 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.hx { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.hx h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); line-height: 1.2; }
+.hx h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-xs); }
+.hx .lede { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-lg); max-width: 70ch; }
+.hx .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); }
+.hx .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.hx .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); position: relative; }
+.hx .tile .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hx .tile .v { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; }
+.hx .tile .n { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hx .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.hx .card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.hx .card p.note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+.hx .chart { min-height: 240px; position: relative; }
+.hx .chart svg { display: block; width: 100%; overflow: visible; }
+.hx .chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); }
+.hx .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.hx .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--sw); vertical-align: -1px; }
+.hx .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; z-index: 5; }
+.hx .tablewrap { overflow-x: auto; }
+.hx table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.hx th, .hx td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.hx th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.hx .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); }
+.hx .ok { color: var(--color-ok); } .hx .warn { color: var(--color-warn); } .hx .bad { color: var(--color-bad); }
+.hx .row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin: 0 0 var(--cds-gap-sm); }
+.hx .seg button { font: inherit; font-size: var(--cds-font-size-caption); padding: 4px 10px; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: var(--cds-radius); cursor: pointer; }
+.hx .seg button[aria-pressed="true"] { background: var(--color-panel); border-color: var(--color-fg-muted); }
+.hx .err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="hx" data-read lang="en">
+  <h1 id="title">Karachi heat-stress early warning: forecast skill and dual-framework governance</h1>
+  <p class="sub">AI Risk &amp; Governance project · Bushra Khan (25K-8027) and Arooba Minhas (25K-8016) · FAST-NUCES Karachi</p>
+  <p class="lede" id="takeaway">The corrected ECMWF forecast (Track 2) caught <b data-draw="t2hits" data-source="alert_days_by_lead" data-field="hits" data-where="method=Track%202%20high%20estimate&amp;lead=1">—</b> of <b data-draw="t2events" data-source="alert_days_by_lead" data-field="events" data-where="method=Track%202%20high%20estimate&amp;lead=1">—</b> heat-alert days one day ahead in 2024–2025, while a model trained on Karachi's past weather alone caught <b data-draw="t1hits" data-source="alert_days_by_lead" data-field="hits" data-where="method=Track%201%20Ridge&amp;lead=1">—</b>. Every governance control has evidence under both the NIST AI RMF and the EU AI Act, and <b data-draw="shared" data-source="xw_summary" data-field="shared" data-row="0">—</b> of the <b data-draw="files" data-source="xw_summary" data-field="total" data-row="0">—</b> evidence files serve both.</p>
+
+  <div class="tiles" id="headline">
+    <div class="card tile" id="tile-t2mae" data-embeddable>
+      <div class="k">Max-temperature error, day 1 (Track 2)</div>
+      <div class="v"><span data-draw="t2mae" data-source="skill_lead1" data-field="tmax_mae" data-where="model=Track%202%20Ridge%20MOS">—</span> °C</div>
+      <div class="n">Track 1: <span data-draw="t1mae" data-source="skill_lead1" data-field="tmax_mae" data-where="model=Track%201%20Ridge">—</span> °C · MAE, 2024–2025</div>
+    </div>
+    <div class="card tile" id="tile-alerts" data-embeddable>
+      <div class="k">Heat-alert days caught, day 1</div>
+      <div class="v"><span data-draw="t2hits2" data-source="alert_days_by_lead" data-field="hits" data-where="method=Track%202%20high%20estimate&amp;lead=1">—</span> / <span data-draw="t2events2" data-source="alert_days_by_lead" data-field="events" data-where="method=Track%202%20high%20estimate&amp;lead=1">—</span></div>
+      <div class="n">Track 2 high estimate · <span data-draw="t2fa" data-source="alert_days_by_lead" data-field="false_alarms" data-where="method=Track%202%20high%20estimate&amp;lead=1">—</span> false alarms</div>
+    </div>
+    <div class="card tile" id="tile-nist" data-embeddable>
+      <div class="k">NIST requirements with evidence</div>
+      <div class="v"><span data-draw="nistev" data-source="framework_coverage" data-field="with_evidence" data-where="framework=NIST%20AI%20RMF%20%2B%20Privacy%20Framework">—</span> / <span data-draw="nistreq" data-source="framework_coverage" data-field="requirements" data-where="framework=NIST%20AI%20RMF%20%2B%20Privacy%20Framework">—</span></div>
+      <div class="n">AI RMF subcategories and Privacy Framework ID.IM-P</div>
+    </div>
+    <div class="card tile" id="tile-eu" data-embeddable>
+      <div class="k">EU AI Act requirements with evidence</div>
+      <div class="v"><span data-draw="euev" data-source="framework_coverage" data-field="with_evidence" data-where="framework=EU%20AI%20Act">—</span> / <span data-draw="eureq" data-source="framework_coverage" data-field="requirements" data-where="framework=EU%20AI%20Act">—</span></div>
+      <div class="n">Arts. 9–15 and 72, applied as if high-risk</div>
+    </div>
+    <div class="card tile" id="tile-checks" data-embeddable>
+      <div class="k">Data governance checks passed</div>
+      <div class="v"><span data-draw="pass" data-source="xw_summary" data-field="passed" data-row="0">—</span> / <span data-draw="checks" data-source="xw_summary" data-field="checks" data-row="0">—</span></div>
+      <div class="n">The other one was reviewed and accepted</div>
+    </div>
+  </div>
+
+  <h2 id="forecast">Forecast skill</h2>
+  <div class="grid2">
+    <div class="card" id="card-alerts" data-embeddable>
+      <h3>Heat-alert days (≥ 40 °C) caught, by lead day</h3>
+      <div class="chart" data-draw="alertsChart" data-source="alert_days_by_lead"></div>
+      <div class="legend" data-draw="alertsLegend"></div>
+      <p class="note">Out of 20 real alert days in 2024–2025. The high estimate catches the most, at the cost of more false alarms that a person filters.</p>
+    </div>
+    <div class="card" id="card-mae" data-embeddable>
+      <h3>Max-temperature error at day 1, by method</h3>
+      <div class="chart" data-draw="maeChart" data-source="skill_lead1"></div>
+      <p class="note">Mean absolute error (°C), 2024–2025, same days for every method.</p>
+    </div>
+    <div class="card" id="card-bias" data-embeddable>
+      <h3>ERA5-Land bias against the airport station, test years 2019–2025</h3>
+      <div class="chart" data-draw="biasChart" data-source="bias_correction_test"></div>
+      <p class="note">Bias in °C (negative = too cool). The two-stage correction removes most of the hot-day cold bias.</p>
+    </div>
+    <div class="card" id="card-lstm" data-embeddable>
+      <h3>LSTM against the Track 1 models, max-temperature error by lead day</h3>
+      <div class="chart" data-draw="lstmChart" data-source="lstm_tmax_by_lead"></div>
+      <div class="legend" data-draw="lstmLegend"></div>
+      <p class="note">Test 2022–2025. Average errors are almost equal; the LSTM caught <span data-draw="lstmhits" data-source="lstm_alert_days_lead1" data-field="hits" data-where="method=LSTM">—</span> of <span data-draw="lstmev" data-source="lstm_alert_days_lead1" data-field="events" data-where="method=LSTM">—</span> alert days at day 1.</p>
+    </div>
+    <div class="card" id="card-auc" data-embeddable>
+      <h3>Probability of a heat day: AUC by lead day</h3>
+      <div class="chart" data-draw="aucChart" data-source="heatday_probability_by_lead"></div>
+      <div class="legend" data-draw="aucLegend"></div>
+    </div>
+    <div class="card" id="card-cov" data-embeddable>
+      <h3>10–90 % range coverage by lead day (target 0.80)</h3>
+      <div class="chart" data-draw="covChart" data-source="range_coverage_by_lead"></div>
+      <div class="legend" data-draw="covLegend"></div>
+      <p class="note">Below 0.80 at the shortest leads for max temperature, which is why the calibration monitor is in alarm.</p>
+    </div>
+  </div>
+
+  <h2 id="outlook">Saved 14-day outlook, ECMWF run of 8 December 2026</h2>
+  <div class="card" id="card-outlook" data-embeddable>
+    <h3>Max temperature, middle estimate with 10–90 % range</h3>
+    <div class="chart" data-draw="outlookChart" data-source="outlook_20261208"></div>
+    <p class="note">Days 1–7 are validated (Track 2). Days 8–14 are shown without a range and are not validated, so they never produce an alert proposal. Every day was below the 40 °C alert level.</p>
+  </div>
+
+  <h2 id="governance">Governance under both frameworks</h2>
+  <div class="grid2">
+    <div class="card" id="card-overlap" data-embeddable>
+      <h3>Evidence files, by which framework cites them</h3>
+      <div class="chart" data-draw="overlapChart" data-source="crosswalk_evidence"></div>
+      <p class="note">Evidence present shows that a control produced its file. It does not show that the control works.</p>
+    </div>
+    <div class="card" id="card-monitors" data-embeddable>
+      <h3>Monitors run on the 8 December outlook</h3>
+      <div class="tablewrap"><table data-source="monitor_results" data-row-key="monitor">
+        <thead><tr><th data-field="monitor">Monitor</th><th data-field="result">Result</th><th data-field="detail">Detail</th></tr></thead>
+        <tbody data-draw="monitorRows"></tbody>
+      </table></div>
+      <p class="note">Audit log hash chain: <span data-draw="chain">—</span></p>
+    </div>
+  </div>
+
+  <div class="card" id="card-evidence" style="margin-top: var(--cds-gap-md)" data-embeddable>
+    <h3>Crosswalk: evidence files and the requirements they support</h3>
+    <div class="row seg" data-draw="evFilter"></div>
+    <div class="tablewrap"><table data-source="crosswalk_evidence" data-row-key="evidence_file">
+      <thead><tr><th data-field="evidence_file">Evidence file</th><th data-field="NIST_requirements">NIST AI RMF / Privacy Framework</th><th data-field="EU_AI_Act_requirements">EU AI Act</th><th data-field="used_by">Used by</th></tr></thead>
+      <tbody data-draw="evRows"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card" id="card-checks" style="margin-top: var(--cds-gap-md)" data-embeddable>
+    <h3>Data governance checks, mapped to both frameworks</h3>
+    <div class="tablewrap"><table data-source="crosswalk_data_checks" data-row-key="check">
+      <thead><tr><th data-field="check">Check</th><th data-field="result">Result</th><th data-field="detail">Detail</th><th data-field="NIST">NIST AI RMF</th><th data-field="EU_AI_Act">EU AI Act</th></tr></thead>
+      <tbody data-draw="checkRows"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card" id="card-risks" style="margin-top: var(--cds-gap-md)" data-embeddable>
+    <h3>Model risk register, mapped to both frameworks</h3>
+    <div class="tablewrap"><table data-source="crosswalk_risk_register" data-row-key="id">
+      <thead><tr><th data-field="id">ID</th><th data-field="risk">Risk</th><th data-field="NIST">NIST AI RMF</th><th data-field="EU_AI_Act">EU AI Act</th><th data-field="control">Control</th><th data-field="status">Status</th></tr></thead>
+      <tbody data-draw="riskRows"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<script>
+dash.calc('xw_summary', {
+  inputs: ['crosswalk_evidence', 'crosswalk_data_checks'],
+  title: 'Crosswalk counts',
+  description: 'Evidence files cited by both frameworks, and data checks that passed.',
+  fn: (evidence, checks) => [{
+    shared: evidence.filter((r) => r.used_by === 'both').length,
+    total: evidence.length,
+    passed: checks.filter((r) => r.result === 'PASS').length,
+    checks: checks.length,
+  }],
+});
+</script>
+
+<script>
+(function () {
+  const H = window.HX = {};
+  H.num = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
+  H.ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+  H.status = (id) => dash.data(id).status;
+  H.rowOf = (rows, test) => rows.find(test);
+  H.text = (el, id, pick, fmt) => {
+    const rows = H.ok(id);
+    if (!rows) { el.textContent = '—'; return; }
+    const r = pick(rows);
+    if (!r) { el.textContent = '—'; return; }
+    el.textContent = fmt ? fmt(r) : r;
+    el.classList.remove('dash-skeleton');
+  };
+  H.fail = (el, id) => {
+    el.replaceChildren();
+    const s = H.status(id);
+    const p = document.createElement('p');
+    p.className = s === 'error' ? 'err' : 'note';
+    p.textContent = s === 'error' ? 'This chart could not load its data.' : '—';
+    el.appendChild(p);
+  };
+  H.tip = (el) => {
+    let t = el.querySelector(':scope > .tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(ev, lines) {
+        t.replaceChildren(...lines.map((l) => { const d = document.createElement('div'); d.textContent = l; return d; }));
+        t.hidden = false;
+        const box = el.getBoundingClientRect();
+        let x = ev.clientX - box.left + 12, y = ev.clientY - box.top - 10;
+        if (x + t.offsetWidth > box.width) x = Math.max(0, ev.clientX - box.left - t.offsetWidth - 12);
+        t.style.left = x + 'px'; t.style.top = Math.max(0, y) + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  };
+  H.legend = (el, names, colors) => {
+    el.replaceChildren(...names.map((n, i) => { const s = document.createElement('span'); s.style.setProperty('--sw', colors[i]); s.textContent = n; return s; }));
+  };
+  // multi-series line chart: series = [{name, color, points:[{x,y,label}]}]
+  H.lines = (el, series, o) => {
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth), Hh = o.height || 250, m = {t: 24, r: 14, b: 30, l: 44};
+    const xs = series.flatMap((s) => s.points.map((p) => p.x)), ys = series.flatMap((s) => s.points.map((p) => p.y)).filter((v) => !isNaN(v));
+    const x = d3.scaleLinear().domain(o.xDomain || d3.extent(xs)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain(o.yDomain || [Math.min(0, d3.min(ys)), d3.max(ys) * 1.08]).nice().range([Hh - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh).attr('role', 'img').attr('aria-label', o.label);
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).tickValues(o.xTicks || null).ticks(Math.min(7, W / 70)).tickFormat(o.xFmt || d3.format('d')))
+      .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(o.yFmt || null))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    if (o.refY !== undefined) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(o.refY)).attr('y2', y(o.refY)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    if (o.yLabel) svg.append('text').attr('x', 0).attr('y', 11).text(o.yLabel);
+    const tip = H.tip(el);
+    for (const s of series) {
+      const pts = s.points.filter((p) => !isNaN(p.y));
+      svg.append('path').datum(pts).attr('fill', 'none').style('stroke', s.color).style('stroke-width', 2).attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y)));
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', 3.5).style('fill', s.color)
+        .on('pointermove', (ev, p) => tip.show(ev, [s.name, p.label])).on('pointerleave', () => tip.hide());
+    }
+  };
+  // horizontal bars: rows = [{name, value, color, label}]
+  H.hbars = (el, rows, o) => {
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth), bh = 26, Hh = rows.length * bh + 30;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh).attr('role', 'img').attr('aria-label', o.label);
+    const probe = svg.append('g'); let lw = 0;
+    rows.forEach((r) => { const t = probe.append('text').text(r.name); lw = Math.max(lw, t.node().getComputedTextLength() || r.name.length * 6.5); });
+    probe.remove();
+    const m = {l: Math.min(lw + 10, W * 0.45), r: 44, t: 4, b: 24};
+    const vals = rows.map((r) => r.value);
+    const lo = Math.min(0, d3.min(vals)), hi = Math.max(0, d3.max(vals));
+    const x = d3.scaleLinear().domain([lo, hi]).nice().range([m.l, W - m.r]);
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(Math.min(5, W / 80)))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', Hh - m.b).style('stroke', 'var(--cds-chart-axis)');
+    const tip = H.tip(el);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${m.t + i * bh})`);
+    g.append('text').attr('x', m.l - 8).attr('y', bh / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.name);
+    g.append('rect').attr('x', (r) => x(Math.min(0, r.value))).attr('y', 5).attr('height', bh - 10).attr('width', (r) => Math.abs(x(r.value) - x(0))).attr('rx', 3)
+      .style('fill', (r) => r.color).on('pointermove', (ev, r) => tip.show(ev, [r.name, r.label])).on('pointerleave', () => tip.hide());
+    g.append('text').attr('x', (r) => (r.value < 0 ? x(0) + 4 : x(r.value) + 4)).attr('y', bh / 2).attr('dy', '0.32em')
+      .attr('text-anchor', 'start').text((r) => r.label);
+  };
+  H.cell = (tr, text, cls) => { const td = document.createElement('td'); td.textContent = text ?? ''; if (cls) td.className = cls; tr.appendChild(td); return td; };
+  H.statusCls = (s) => (/^(PASS|Controlled)/.test(s) ? 'ok' : /^(ALARM|FAIL|Open)/.test(s) ? 'bad' : 'warn');
+})();
+</script>
+
+<script>
+(function () {
+  const H = window.HX, f2 = d3.format('.2f');
+  const at = (method, lead) => (rows) => rows.find((r) => r.method === method && +r.lead === lead);
+  dash.draw('t2hits', (el) => H.text(el, 'alert_days_by_lead', at('Track 2 high estimate', 1), (r) => r.hits));
+  dash.draw('t2hits2', (el) => H.text(el, 'alert_days_by_lead', at('Track 2 high estimate', 1), (r) => r.hits));
+  dash.draw('t2events', (el) => H.text(el, 'alert_days_by_lead', at('Track 2 high estimate', 1), (r) => r.events));
+  dash.draw('t2events2', (el) => H.text(el, 'alert_days_by_lead', at('Track 2 high estimate', 1), (r) => r.events));
+  dash.draw('t2fa', (el) => H.text(el, 'alert_days_by_lead', at('Track 2 high estimate', 1), (r) => r.false_alarms));
+  dash.draw('t1hits', (el) => H.text(el, 'alert_days_by_lead', at('Track 1 Ridge', 1), (r) => r.hits));
+  dash.draw('t2mae', (el) => H.text(el, 'skill_lead1', (rows) => rows.find((r) => r.model === 'Track 2 Ridge MOS'), (r) => f2(H.num(r.tmax_mae))));
+  dash.draw('t1mae', (el) => H.text(el, 'skill_lead1', (rows) => rows.find((r) => r.model === 'Track 1 Ridge'), (r) => f2(H.num(r.tmax_mae))));
+  const fw = (name, field) => (el) => H.text(el, 'framework_coverage', (rows) => rows.find((r) => r.framework === name), (r) => r[field]);
+  dash.draw('nistev', fw('NIST AI RMF + Privacy Framework', 'with_evidence'));
+  dash.draw('nistreq', fw('NIST AI RMF + Privacy Framework', 'requirements'));
+  dash.draw('euev', fw('EU AI Act', 'with_evidence'));
+  dash.draw('eureq', fw('EU AI Act', 'requirements'));
+  const xs = (field) => (el) => H.text(el, 'xw_summary', (rows) => rows && rows[0], (r) => r[field]);
+  dash.draw('shared', xs('shared')); dash.draw('files', xs('total')); dash.draw('pass', xs('passed')); dash.draw('checks', xs('checks'));
+  dash.draw('lstmhits', (el) => H.text(el, 'lstm_alert_days_lead1', (rows) => rows.find((r) => r.method === 'LSTM'), (r) => r.hits));
+  dash.draw('lstmev', (el) => H.text(el, 'lstm_alert_days_lead1', (rows) => rows.find((r) => r.method === 'LSTM'), (r) => r.events));
+  dash.draw('chain', (el) => {
+    const rows = H.ok('audit_chain');
+    if (!rows) { el.textContent = '—'; return; }
+    el.textContent = rows.map((r) => `${r.run} run ${r.entries} entries, ${String(r.intact) === 'True' || r.intact === true ? 'intact' : 'broken'}`).join(' · ');
+  });
+
+  const ALERT_METHODS = ['Track 2 high estimate', 'Track 2 Ridge', 'Raw ECMWF', 'Persistence', 'Track 1 Ridge'];
+  dash.draw('alertsLegend', (el) => H.legend(el, ALERT_METHODS, dash.colors));
+  dash.draw('alertsChart', (el) => {
+    const rows = H.ok('alert_days_by_lead');
+    if (!rows) return H.fail(el, 'alert_days_by_lead');
+    H.lines(el, ALERT_METHODS.map((m, i) => ({name: m, color: dash.colors[i], points: rows.filter((r) => r.method === m)
+      .map((r) => ({x: +r.lead, y: +r.hits, label: `Lead ${r.lead}: ${r.hits} of ${r.events} caught, ${r.false_alarms} false alarms`}))})),
+      {label: 'Heat-alert days caught by lead day for five methods', xDomain: [1, 7], xTicks: [1, 2, 3, 4, 5, 6, 7], yDomain: [0, 20], yLabel: 'days caught (of 20)'});
+  });
+
+  dash.draw('maeChart', (el) => {
+    const rows = H.ok('skill_lead1');
+    if (!rows) return H.fail(el, 'skill_lead1');
+    const r2 = rows.map((r) => ({name: r.model, value: H.num(r.tmax_mae), color: r.model === 'Track 2 Ridge MOS' ? dash.colors[0] : 'var(--cds-chart-muted)', label: f2(H.num(r.tmax_mae)) + ' °C'}))
+      .filter((r) => !isNaN(r.value)).sort((a, b) => a.value - b.value);
+    H.hbars(el, r2, {label: 'Day-1 max temperature MAE by method'});
+  });
+
+  dash.draw('biasChart', (el) => {
+    const rows = H.ok('bias_correction_test');
+    if (!rows) return H.fail(el, 'bias_correction_test');
+    const order = ['raw', 'first attempt', 'two-stage'];
+    const r2 = rows.filter((r) => r.measure === 'hot-day Tmax' || r.measure === 'all-day Tmax')
+      .sort((a, b) => (a.measure > b.measure ? -1 : a.measure < b.measure ? 1 : order.indexOf(a.version) - order.indexOf(b.version)))
+      .map((r) => ({name: `${r.measure}, ${r.version}`, value: H.num(r.bias), color: r.version === 'two-stage' ? dash.colors[0] : 'var(--cds-chart-muted)',
+                    label: `${d3.format('+.2f')(H.num(r.bias))} °C`}));
+    H.hbars(el, r2, {label: 'Bias before and after correction'});
+  });
+
+  const LSTM_METHODS = ['LSTM', 'Ridge', 'Random Forest', 'XGBoost', 'Climatology'];
+  dash.draw('lstmLegend', (el) => H.legend(el, LSTM_METHODS, [dash.colors[0], dash.colors[1], dash.colors[2], dash.colors[3], 'var(--cds-chart-muted)']));
+  dash.draw('lstmChart', (el) => {
+    const rows = H.ok('lstm_tmax_by_lead');
+    if (!rows) return H.fail(el, 'lstm_tmax_by_lead');
+    const cols = [dash.colors[0], dash.colors[1], dash.colors[2], dash.colors[3], 'var(--cds-chart-muted)'];
+    H.lines(el, LSTM_METHODS.map((m, i) => ({name: m, color: cols[i], points: rows.filter((r) => r.method === m).map((r) => ({x: +r.lead, y: H.num(r.MAE), label: `Lead ${r.lead}: MAE ${f2(H.num(r.MAE))} °C`}))})),
+      {label: 'Max temperature MAE by lead for LSTM and Track 1 models', xTicks: [1, 3, 7, 14], yDomain: [0.8, 1.7], yLabel: 'MAE (°C)'});
+  });
+
+  const AUC_M = ['Track 2 (Ridge MOS)', 'Track 1 (quantile)'];
+  dash.draw('aucLegend', (el) => H.legend(el, ['Track 2', 'Track 1'], dash.colors));
+  dash.draw('aucChart', (el) => {
+    const rows = H.ok('heatday_probability_by_lead');
+    if (!rows) return H.fail(el, 'heatday_probability_by_lead');
+    H.lines(el, AUC_M.map((m, i) => ({name: m, color: dash.colors[i], points: rows.filter((r) => r.model === m).map((r) => ({x: +r.lead, y: H.num(r.AUC), label: `Lead ${r.lead}: AUC ${f2(H.num(r.AUC))}, Brier skill ${f2(H.num(r.Brier_skill))}`}))})),
+      {label: 'AUC of heat-day probability by lead', xTicks: [1, 2, 3, 4, 5, 6, 7], yDomain: [0.5, 1], yLabel: 'AUC'});
+  });
+
+  const COV_V = [['tmax', 'Max temperature'], ['tmin', 'Min temperature'], ['hi_max', 'Max heat index']];
+  dash.draw('covLegend', (el) => H.legend(el, COV_V.map((v) => v[1]), dash.colors));
+  dash.draw('covChart', (el) => {
+    const rows = H.ok('range_coverage_by_lead');
+    if (!rows) return H.fail(el, 'range_coverage_by_lead');
+    H.lines(el, COV_V.map(([v, n], i) => ({name: n, color: dash.colors[i], points: rows.filter((r) => r.variable === v).map((r) => ({x: +r.lead, y: H.num(r.coverage_10_90), label: `Lead ${r.lead}: coverage ${f2(H.num(r.coverage_10_90))}`}))})),
+      {label: '10 to 90 percent range coverage by lead', xTicks: [1, 2, 3, 4, 5, 6, 7], yDomain: [0.6, 0.95], refY: 0.8, yLabel: 'share of days inside the range'});
+  });
+
+  dash.draw('outlookChart', (el) => {
+    const rows = H.ok('outlook_20261208');
+    if (!rows) return H.fail(el, 'outlook_20261208');
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth), Hh = 240, m = {t: 14, r: 14, b: 30, l: 40};
+    const pts = rows.map((r) => ({d: new Date(r.date + 'T00:00:00Z'), lead: +r.lead, mid: H.num(r.tmax), lo: H.num(r.tmax_low), hi: H.num(r.tmax_high), ok: +r.lead <= 7, r}));
+    const x = d3.scaleUtc().domain(d3.extent(pts, (p) => p.d)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([Math.min(24, d3.min(pts, (p) => (isNaN(p.lo) ? p.mid : p.lo)) - 1), 41]).range([Hh - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh).attr('role', 'img').attr('aria-label', '14-day max temperature outlook');
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(Math.min(7, W / 80)).tickFormat(d3.utcFormat('%b %d')))
+      .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(40)).attr('y2', y(40)).style('stroke', 'var(--cds-chart-status-critical)').style('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', W - m.r).attr('y', y(40) - 4).attr('text-anchor', 'end').text('40 °C alert level');
+    const v = pts.filter((p) => p.ok);
+    svg.append('path').datum(v).style('fill', dash.colors[0]).style('fill-opacity', 0.15)
+      .attr('d', d3.area().x((p) => x(p.d)).y0((p) => y(p.lo)).y1((p) => y(p.hi)));
+    svg.append('path').datum(v).attr('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2).attr('d', d3.line().x((p) => x(p.d)).y((p) => y(p.mid)));
+    const nv = pts.filter((p) => p.lead >= 7);
+    svg.append('path').datum(nv).attr('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 2).style('stroke-dasharray', '4 3').attr('d', d3.line().x((p) => x(p.d)).y((p) => y(p.mid)));
+    const tip = H.tip(el);
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (p) => x(p.d)).attr('cy', (p) => y(p.mid)).attr('r', 3.5)
+      .style('fill', (p) => (p.ok ? dash.colors[0] : 'var(--cds-chart-muted)'))
+      .on('pointermove', (ev, p) => tip.show(ev, [`${p.r.date} · day ${p.lead}`, `${p.mid} °C` + (p.ok ? ` (${p.lo}–${p.hi})` : ' · not validated'), `Heat index ${p.r.hi_max} °C`]))
+      .on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('overlapChart', (el) => {
+    const rows = H.ok('crosswalk_evidence');
+    if (!rows) return H.fail(el, 'crosswalk_evidence');
+    const groups = [['both', 'Cited by both'], ['NIST only', 'NIST only'], ['EU only', 'EU AI Act only']];
+    H.hbars(el, groups.map(([k, n], i) => {
+      const c = rows.filter((r) => r.used_by === k).length;
+      return {name: n, value: c, color: dash.colors[i], label: `${c} files`};
+    }), {label: 'Evidence files by framework'});
+  });
+
+  dash.draw('monitorRows', (tb) => {
+    const rows = H.ok('monitor_results');
+    tb.replaceChildren();
+    if (!rows) return;
+    for (const r of rows) { const tr = document.createElement('tr'); H.cell(tr, r.monitor); H.cell(tr, r.result, H.statusCls(r.result)); H.cell(tr, r.detail); tb.appendChild(tr); }
+  });
+
+  let evPick = 'All';
+  dash.draw('evFilter', {
+    mount(el) {
+      const opts = ['All', 'both', 'NIST only', 'EU only'];
+      el.replaceChildren(...opts.map((o) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o === 'All' ? 'All files' : o === 'both' ? 'Cited by both' : o === 'EU only' ? 'EU AI Act only' : o; b.dataset.v = o; return b; }));
+      el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; evPick = b.dataset.v; dash.draw('evFilter'); dash.draw('evRows'); });
+    },
+    update(el) { el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === evPick))); },
+  });
+  dash.draw('evRows', (tb) => {
+    const rows = H.ok('crosswalk_evidence');
+    tb.replaceChildren();
+    if (!rows) return;
+    for (const r of rows.filter((r) => evPick === 'All' || r.used_by === evPick)) {
+      const tr = document.createElement('tr');
+      H.cell(tr, r.evidence_file); H.cell(tr, r.NIST_requirements || '—'); H.cell(tr, r.EU_AI_Act_requirements || '—'); H.cell(tr, r.used_by);
+      tb.appendChild(tr);
+    }
+  });
+  dash.draw('checkRows', (tb) => {
+    const rows = H.ok('crosswalk_data_checks');
+    tb.replaceChildren();
+    if (!rows) return;
+    for (const r of rows) { const tr = document.createElement('tr'); H.cell(tr, r.check); H.cell(tr, r.result, H.statusCls(r.result)); H.cell(tr, r.detail); H.cell(tr, r.NIST); H.cell(tr, r.EU_AI_Act); tb.appendChild(tr); }
+  });
+  dash.draw('riskRows', (tb) => {
+    const rows = H.ok('crosswalk_risk_register');
+    tb.replaceChildren();
+    if (!rows) return;
+    for (const r of rows) { const tr = document.createElement('tr'); H.cell(tr, r.id); H.cell(tr, r.risk); H.cell(tr, r.NIST); H.cell(tr, r.EU_AI_Act); H.cell(tr, r.control); H.cell(tr, r.status, H.statusCls(r.status)); tb.appendChild(tr); }
+  });
+})();
+</script>

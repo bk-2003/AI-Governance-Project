@@ -1,0 +1,7 @@
+method,events,hits,misses,false_alarms
+Damped persistence,26,0,26,2
+LSTM,26,0,26,0
+Persistence,26,8,18,18
+Random Forest,26,2,24,1
+Ridge,26,1,25,4
+XGBoost,26,2,24,3

@@ -1,0 +1,47 @@
+{
+  "NIST_AI_RMF_and_Privacy_Framework": {
+    "requirements_traced": 21,
+    "with_evidence": 21,
+    "coverage_pct": 100.0,
+    "ai_rmf_rows": 20,
+    "privacy_framework_rows": 1
+  },
+  "EU_AI_Act": {
+    "requirements_traced": 11,
+    "with_evidence": 11,
+    "coverage_pct": 100.0
+  },
+  "evidence_files": {
+    "total": 28,
+    "shared_by_both": 14,
+    "NIST_only": 10,
+    "EU_only": 4
+  },
+  "data_checks": {
+    "total": 12,
+    "mapped_to_both": 12,
+    "pass": 11,
+    "accepted": 1
+  },
+  "risk_register": {
+    "total": 14,
+    "mapped_to_both": 14,
+    "by_status": {
+      "Controlled": 6,
+      "Partly controlled": 5,
+      "Accepted (documented)": 2,
+      "Open": 1
+    }
+  },
+  "audit_chain": {
+    "NIST_run": {
+      "entries": 122,
+      "intact": true
+    },
+    "EU_run": {
+      "entries": 81,
+      "intact": true
+    }
+  },
+  "note": "Evidence present shows that a control produced its file; it does not show the control works."
+}

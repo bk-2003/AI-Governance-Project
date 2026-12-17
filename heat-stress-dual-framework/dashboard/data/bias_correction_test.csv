@@ -1,0 +1,13 @@
+measure,version,bias,mae,n
+hot-day Tmax,raw,-2.86,2.88,314
+all-day Tmax,raw,-2.05,2.11,2403
+all-day Tmin,raw,-0.37,1.38,2403
+afternoon heat index,raw,-2.38,2.59,6855
+hot-day Tmax,first attempt,-1.27,1.49,314
+all-day Tmax,first attempt,-0.82,1.15,2403
+all-day Tmin,first attempt,-0.04,0.97,2403
+afternoon heat index,first attempt,-0.09,1.37,6855
+hot-day Tmax,two-stage,-0.23,1.04,314
+all-day Tmax,two-stage,0.14,0.93,2403
+all-day Tmin,two-stage,0.03,0.97,2403
+afternoon heat index,two-stage,-0.65,1.54,6855

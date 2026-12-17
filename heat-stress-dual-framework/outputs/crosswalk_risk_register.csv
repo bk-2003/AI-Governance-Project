@@ -1,0 +1,15 @@
+id,risk,NIST,EU_AI_Act,control,evidence,status
+M01,Missed heat days (warning not issued),MEASURE 2.3 / 2.6,"Art. 9(2), 15(1)",Track 2 + high-estimate trigger; case studies,15/20 alert days caught at lead 1,Partly controlled
+M02,False alarms cause alert fatigue,"MEASURE 2.6, MANAGE 2.2","Art. 9(4), 14(4)(b)",Mandatory human approval; range shown to approver,false-alarm share 64% at lead 1,Partly controlled
+M03,Data leakage / over-optimistic scores,MEASURE 2.1 / 2.3,"Art. 10(2)(c), 15(1)","Embargo, 5 leakage tests, test set used once and logged",leakage tests pass; test-access log entries 3,Controlled
+M04,"Too little data for Track 2 (about 2 years, 20 alert days)","MAP 2.3, MEASURE 2.3",Art. 10(2)(e),Simple model fixed in advance; yearly retraining,archive from 2024-03-01,Accepted (documented)
+M05,Uncertainty range not honest,MEASURE 2.6,"Art. 13(3)(b)(ii), 15(1)",Out-of-sample range; calibration monitor,tmax coverage 0.70-0.81 (target 0.80),Partly controlled
+M06,Lead days 8-15 used as if validated,"MAP 2.2, MANAGE 1.3",Art. 13(3)(b),Policy: watch only; 'NOT validated' in outlook,alert_policy.json,Controlled
+M07,Third-party forecast feed fails or changes (Open-Meteo / ECMWF),"GOVERN 6.1, MAP 4.1","Art. 15(4), 25",Freshness/completeness monitors; fallback rule; raw files fingerprinted,monitoring_plan.csv,Partly controlled
+M08,Climate drift makes the model outdated,"MEASURE 3.1, MANAGE 4.1",Art. 72,Drift checks; yearly retraining; seasonal review,PSI 0.029,Controlled
+M09,Model or data files tampered with,MEASURE 2.7,Art. 15(5),SHA-256 registry; integrity monitors; hash-chained audit log,artifact_registry.csv,Controlled
+M10,"Use outside intended scope (street-level, patients, public)","MAP 1.1, GOVERN 1.4",Art. 13(3)(b)(iii),Model card 'out of scope'; policy: no public advisories,model_card_track2_mos.md,Controlled
+M11,One city point hides hotter neighbourhoods (urban heat island),"MEASURE 2.11, MAP 2.2",Art. 10(2)(f)(g),Documented limitation; station correction,data_lineage.json,Accepted (documented)
+M12,Approvers cannot understand the forecast,MEASURE 2.9,"Art. 13(1), 14(4)(c)",Coefficients explained; model card; approver view,explanations_track2.json,Controlled
+M13,Approvers over-trust the system (automation bias),"MANAGE 2.4, GOVERN 3.2",Art. 14(4)(b),Range and validation status shown; rejection always possible,alert_policy.json,Partly controlled
+M14,Hottest days still under-forecast,MEASURE 2.3,Art. 15(1),High-estimate trigger; seasonal review; case study tracking,hottest archived day missed by all methods,Open

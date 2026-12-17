@@ -1,0 +1,29 @@
+method,lead,MAE,RMSE,R2
+Climatology,1,1.59,2.109,0.663
+Damped persistence,1,0.969,1.338,0.864
+LSTM,1,1.028,1.394,0.853
+Persistence,1,0.979,1.423,0.847
+Random Forest,1,0.977,1.331,0.866
+Ridge,1,0.968,1.316,0.869
+XGBoost,1,0.962,1.317,0.869
+Climatology,3,1.59,2.109,0.663
+Damped persistence,3,1.399,1.857,0.739
+LSTM,3,1.396,1.84,0.744
+Persistence,3,1.577,2.16,0.646
+Random Forest,3,1.38,1.829,0.746
+Ridge,3,1.397,1.843,0.743
+XGBoost,3,1.387,1.826,0.747
+Climatology,7,1.592,2.111,0.662
+Damped persistence,7,1.538,2.044,0.683
+LSTM,7,1.526,2.019,0.69
+Persistence,7,1.974,2.605,0.485
+Random Forest,7,1.597,2.062,0.677
+Ridge,7,1.536,2.024,0.689
+XGBoost,7,1.559,2.021,0.69
+Climatology,14,1.592,2.11,0.664
+Damped persistence,14,1.585,2.102,0.666
+LSTM,14,1.59,2.097,0.668
+Persistence,14,2.384,3.082,0.283
+Random Forest,14,1.62,2.085,0.672
+Ridge,14,1.596,2.085,0.672
+XGBoost,14,1.642,2.098,0.668
